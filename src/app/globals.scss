@@ -1,3 +1,6 @@
+@import "@fontsource/vazirmatn/400.css";
+@import "@fontsource/vazirmatn/700.css";
+
 html,
 body,
 h1,
@@ -13,6 +16,7 @@ h6 {
 }
 * {
   box-sizing: border-box;
+  font-family: "Vazirmatn", Tahoma, sans-serif;
 }
 
 .wrapper{
