@@ -4,6 +4,7 @@
   height: 4px;
   border-radius: 2px;
   margin-bottom: 1rem;
+  max-width: 200px;
 }
 
 .bar__full {

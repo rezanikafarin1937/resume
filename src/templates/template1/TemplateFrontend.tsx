@@ -1,32 +1,48 @@
+"use client"
+import { useRef } from "react";
 import styles from "./template1.module.scss";
 import Progressbar from "@/components/progressbar/Progressbar";
+import html2pdf from "html2pdf.js";
 
 const templateFrontend = () => {
   const skills = [
-    { title: "Html", full: 95 },
-    { title: "Css", full: 95 },
-    { title: "Sass", full: 95 },
-    { title: "BEM", full: 100 },
-    { title: "Tailwind", full: 85 },
+    { title: "Html,Css", full: 95 },
+    { title: "Sass,BEM", full: 95 },
+    { title: "TailwindCss", full: 85 },
     { title: "javaScript", full: 90 },
     { title: "Typescript", full: 80 },
     { title: "React.js", full: 90 },
     { title: "Next.js", full: 85 },
-    {title : "Vue.js" ,full : 60},
+    { title: "Node.js", full: 40 },
+    { title: "Express,Nest", full: 5 },
     { title: "ReactNative", full: 15 },
-    { title: "Jest", full: 20 },
-    { title: "Php", full: 40 },
-    { title: "Laravel", full: 30 },
+    
   ];
   const tools = [
+    { title: "Jest", full: 20 },
+    { title: "Vit", full: 100 },
+    { title: "ReactQuery", full: 0 },
     { title: "Git", full: 85 },
     { title: "Figma", full: 50 },
     { title: "REST API", full: 100 },
     { title: "npm", full: 100 },
     { title: "json-server", full: 100 },
   ];
+
+  const getPdf = () =>{
+   html2pdf()
+    .from(tagRef.current)
+    .save("invoice.pdf");
+
+}
+
+  const tagRef = useRef<HTMLElement | null>(null);
+
+
+
   return (
-    <div className={styles.box}>
+    <>
+    <div className={styles.box} ref={tagRef}>
       <div className={styles.box__header}>
         <div className={styles.box__avatar}>
           <img src="../../../images/image.jpg" alt="" />
@@ -189,6 +205,9 @@ const templateFrontend = () => {
         </div>
       </div>
     </div>
+    <br />
+    <button onClick={getPdf}>download pdf</button>
+    </>
   );
 };
 
