@@ -1,8 +1,9 @@
+
 "use client";
 
 import { useRef } from "react";
 import styles from "./english.module.scss";
-import html2pdf from "html2pdf.js";
+// import html2pdf from "html2pdf.js";
 
 const skills = [
   "HTML5",
@@ -53,39 +54,125 @@ const experiences = [
 const TemplateFrontend = () => {
   const resumeRef = useRef<HTMLDivElement | null>(null);
 
-  const getPdf = () => {
-    const element = resumeRef.current;
+  // const getPdf = async () => {
+  //   const element = resumeRef.current;
 
-    if (!element) return;
+  //   if (!element) return;
 
-    const options = {
-      margin: 0,
-      filename: "Reza-Nikafarin-Resume.pdf",
-      image: {
-        type: "jpeg",
-        quality: 0.98,
-      },
-      html2canvas: {
-        scale: 2,
-        useCORS: true,
-        backgroundColor: "#ffffff",
-      },
-      jsPDF: {
-        unit: "mm",
-        format: "a4",
-        orientation: "portrait",
-      },
-      pagebreak: {
-        mode: ["avoid-all", "css", "legacy"],
-      },
-    };
+  //   try {
+  //     // Wait until fonts are loaded
+  //     await document.fonts.ready;
 
-    html2pdf().set(options).from(element).save();
+  //     // Wait until all images inside the resume are loaded
+  //     const images = Array.from(element.querySelectorAll("img"));
+
+  //     await Promise.all(
+  //       images.map((img) => {
+  //         if (img.complete) {
+  //           return Promise.resolve();
+  //         }
+
+  //         return new Promise<void>((resolve) => {
+  //           img.onload = () => resolve();
+  //           img.onerror = () => resolve();
+  //         });
+  //       })
+  //     );
+
+  //     const options = {
+  //       margin: 0,
+  //       filename: "Reza-Nikafarin-Resume-EN.pdf",
+
+  //       image: {
+  //         type: "jpeg" as const,
+  //         quality: 0.98,
+  //       },
+
+  //       html2canvas: {
+  //         scale: 2,
+  //         useCORS: true,
+  //         backgroundColor: "#ffffff",
+  //         logging: false,
+  //       },
+
+  //       jsPDF: {
+  //         unit: "mm" as const,
+  //         format: "a4" as const,
+  //         orientation: "portrait" as const,
+  //       },
+
+  //       pagebreak: {
+  //         mode: ["css", "legacy"] as const,
+  //       },
+  //     };
+
+  //     await html2pdf().set(options).from(element).save();
+  //   } catch (error) {
+  //     console.error("PDF generation failed:", error);
+  //     alert("Unable to generate PDF. Please try again.");
+  //   }
+  // };
+
+
+const getPdf = async () => {
+  const element = resumeRef.current;
+
+  if (!element) return;
+
+  // بارگذاری کتابخانه فقط در مرورگر
+  const html2pdf = (await import("html2pdf.js")).default;
+
+  await document.fonts.ready;
+
+  const images = Array.from(element.querySelectorAll("img"));
+
+  await Promise.all(
+    images.map((img) => {
+      if (img.complete) return Promise.resolve();
+
+      return new Promise<void>((resolve) => {
+        img.onload = () => resolve();
+        img.onerror = () => resolve();
+      });
+    })
+  );
+
+  const options = {
+    margin: 0,
+    filename: "Reza-Nikafarin-Resume-EN.pdf",
+    image: {
+      type: "jpeg" as const,
+      quality: 0.98,
+    },
+    html2canvas: {
+      scale: 2,
+      useCORS: true,
+      backgroundColor: "#ffffff",
+      logging: false,
+    },
+    jsPDF: {
+      unit: "mm" as const,
+      format: "a4" as const,
+      orientation: "portrait" as const,
+    },
+    pagebreak: {
+      mode: ["css", "legacy"] as const,
+    },
   };
+
+  await html2pdf().set(options).from(element).save();
+};
+
+
+
 
   return (
     <main className={styles.page}>
-      <button className={styles.downloadButton} onClick={getPdf}>
+      <button
+        type="button"
+        className={styles.downloadButton}
+        onClick={getPdf}
+      >
         Download PDF
       </button>
       <br />
@@ -94,7 +181,8 @@ const TemplateFrontend = () => {
         <aside className={styles.sidebar}>
           <div className={styles.avatarWrapper}>
             <img
-              src="/images/image.jpg"
+              // src={`${process.env.NEXT_PUBLIC_BASE_PATH || ""}/images/image.jpg`}
+              src="/resume/images/image.jpg"
               alt="Reza Nikafarin"
               className={styles.avatar}
             />
@@ -129,7 +217,7 @@ const TemplateFrontend = () => {
               <a
                 href="https://github.com/rezanikafarin1937"
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
               >
                 GitHub Profile
               </a>
@@ -203,7 +291,7 @@ const TemplateFrontend = () => {
             </div>
 
             <div className={styles.experienceList}>
-              {experiences.map((item, index) => (
+              {experiences.map((item) => (
                 <article className={styles.experience} key={item.company}>
                   <div className={styles.experienceTop}>
                     <div>

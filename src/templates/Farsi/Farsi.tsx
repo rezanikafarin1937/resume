@@ -2,7 +2,7 @@
 
 import { useRef } from "react";
 import styles from "./farsi.module.scss";
-import html2pdf from "html2pdf.js";
+// import html2pdf from "html2pdf.js";
 
 const skills = [
   "HTML و CSS",
@@ -58,55 +58,80 @@ const experiences = [
 export default function TemplateFrontend() {
   const resumeRef = useRef<HTMLDivElement>(null);
 
+  const getPdf = async () => {
+    const html2pdf = (await import("html2pdf.js")).default;
+    const element = resumeRef.current;
 
-const getPdf = async () => {
-  const element = resumeRef.current;
-  if (!element) return;
+    if (!element) return;
 
-  // انتظار برای بارگذاری فونت وزیر
-  await document.fonts.load('400 12px "Vazirmatn"');
-  await document.fonts.load('700 12px "Vazirmatn"');
-  await document.fonts.ready;
+    try {
+      // Wait for Vazirmatn fonts
+      await document.fonts.load('400 12px "Vazirmatn"');
+      await document.fonts.load('700 12px "Vazirmatn"');
+      await document.fonts.ready;
 
-  const options = {
-    margin: 0,
-    filename: "Reza-Nikafarin-Resume-FA.pdf",
-    image: {
-      type: "jpeg",
-      quality: 0.98,
-    },
-    html2canvas: {
-      scale: 2,
-      useCORS: true,
-      backgroundColor: "#ffffff",
-    },
-    jsPDF: {
-      unit: "mm",
-      format: "a4",
-      orientation: "portrait",
-    },
-    pagebreak: {
-      mode: ["css", "legacy"],
-    },
+      // Wait for images
+      const images = Array.from(element.querySelectorAll("img"));
+
+      await Promise.all(
+        images.map((img) => {
+          if (img.complete) {
+            return Promise.resolve();
+          }
+
+          return new Promise<void>((resolve) => {
+            img.onload = () => resolve();
+            img.onerror = () => resolve();
+          });
+        }),
+      );
+
+      const options = {
+        margin: 0,
+        filename: "Reza-Nikafarin-Resume-FA.pdf",
+
+        image: {
+          type: "jpeg" as const,
+          quality: 0.98,
+        },
+
+        html2canvas: {
+          scale: 2,
+          useCORS: true,
+          backgroundColor: "#ffffff",
+          logging: false,
+        },
+
+        jsPDF: {
+          unit: "mm" as const,
+          format: "a4" as const,
+          orientation: "portrait" as const,
+        },
+
+        pagebreak: {
+          mode: ["css", "legacy"] as const,
+        },
+      };
+
+      await html2pdf().set(options).from(element).save();
+    } catch (error) {
+      console.error("PDF generation failed:", error);
+      alert("ساخت فایل PDF با مشکل مواجه شد. دوباره تلاش کنید.");
+    }
   };
-
-  await html2pdf().set(options).from(element).save();
-};
-
-
-
 
   return (
     <div className={styles.page} dir="rtl">
-      <button className={styles.downloadButton} onClick={getPdf}>
+      <button type="button" className={styles.downloadButton} onClick={getPdf}>
         دریافت رزومه PDF
       </button>
 
       <div className={styles.resume} ref={resumeRef} dir="rtl" data-resume>
+        {/* Sidebar */}
         <aside className={styles.sidebar}>
           <div className={styles.avatarWrapper}>
             <img
-              src="/images/image.jpg"
+              src="/resume/images/image.jpg"
               alt="رضا نیک‌آفرین"
               className={styles.avatar}
             />
@@ -174,6 +199,7 @@ const getPdf = async () => {
           </section>
         </aside>
 
+        {/* Main Content */}
         <main className={styles.mainContent}>
           <header className={styles.header}>
             <h1>رضا نیک‌آفرین</h1>
@@ -181,6 +207,7 @@ const getPdf = async () => {
             <div className={styles.headerLine} />
           </header>
 
+          {/* Profile */}
           <section className={styles.mainSection}>
             <h2>درباره من</h2>
 
@@ -193,12 +220,13 @@ const getPdf = async () => {
             </p>
           </section>
 
+          {/* Experience */}
           <section className={styles.mainSection}>
             <h2>سوابق شغلی</h2>
 
             <div className={styles.experienceList}>
-              {experiences.map((item, index) => (
-                <article className={styles.experience} key={index}>
+              {experiences.map((item) => (
+                <article className={styles.experience} key={item.company}>
                   <div className={styles.experienceHeader}>
                     <h3>{item.title}</h3>
                     <span>{item.date}</span>
@@ -215,6 +243,7 @@ const getPdf = async () => {
             </div>
           </section>
 
+          {/* Development Focus */}
           <section className={styles.mainSection}>
             <h2>حوزه‌های تخصصی</h2>
 
@@ -227,6 +256,7 @@ const getPdf = async () => {
             </ul>
           </section>
 
+          {/* Footer */}
           <footer className={styles.footer}>
             <span>رضا نیک‌آفرین</span>
             <span>توسعه‌دهنده فرانت‌اند</span>
