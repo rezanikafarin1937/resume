@@ -14,18 +14,10 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://rezanikafarin1937.github.io/resume/"),
-
   title: "رزومه رضا نیک‌آفرین | Reza Nikafarin",
-
   description:
     "رزومه حرفه‌ای رضا نیک‌آفرین، توسعه‌دهنده Frontend متخصص React، Next.js و TypeScript.",
-
-  icons: {
-    icon: "icon.png",
-    shortcut: "icon.png",
-    apple: "icon.png",
-  },
+  metadataBase: new URL("https://rezanikafarin1937.github.io"),
 };
 
 export default function RootLayout({
