@@ -1,4 +1,3 @@
-@import url("https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap");
 
 .page {
   direction: rtl;
@@ -29,8 +28,10 @@
 }
 
 .resume {
+  direction: rtl;
   display: grid;
-  grid-template-columns: 34% 66%;
+  grid-template-columns: 66% 34%;
+  grid-template-areas: "main sidebar";
   width: 210mm;
   min-height: 297mm;
   max-width: 100%;
@@ -41,6 +42,9 @@
 }
 
 .sidebar {
+  grid-area: sidebar;
+  direction: rtl;
+  min-width: 0;
   padding: 32px 24px;
   background: #142b46;
   color: #fff;
@@ -135,8 +139,11 @@
 }
 
 .mainContent {
+  grid-area: main;
+  direction: rtl;
   display: flex;
   flex-direction: column;
+  min-width: 0;
   padding: 42px 32px 25px;
 }
 
@@ -204,6 +211,7 @@
 
 .experience {
   position: relative;
+  min-width: 0;
   padding-right: 17px;
   border-right: 2px solid #d9e9e7;
 
@@ -251,6 +259,7 @@
 .company {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: 10px;
   margin-top: 4px;
   color: #536174;
@@ -282,6 +291,7 @@
 .footer {
   display: flex;
   justify-content: space-between;
+  flex-wrap: wrap;
   gap: 10px;
   margin-top: auto;
   padding-top: 15px;
@@ -290,31 +300,103 @@
   font-size: 9px;
 }
 
+/* Tablet */
+
+@media screen and (max-width: 900px) {
+  .page {
+    padding: 20px 12px;
+  }
+
+  .resume {
+    width: 100%;
+    grid-template-columns: 34% 66%;
+  }
+
+  .sidebar {
+    padding: 28px 18px;
+  }
+
+  .mainContent {
+    padding: 32px 22px 22px;
+  }
+
+  .header h1 {
+    font-size: 28px;
+  }
+
+  .header h2 {
+    font-size: 15px;
+  }
+
+  .experienceHeader {
+    flex-wrap: wrap;
+  }
+}
+
+/* Mobile */
+
 @media screen and (max-width: 700px) {
   .page {
     padding: 12px 8px;
   }
 
   .resume {
-    grid-template-columns: 1fr;
+    display: flex;
+    flex-direction: column;
     width: 100%;
+    min-height: auto;
   }
 
   .sidebar {
+    width: 100%;
     padding: 28px 22px;
   }
 
   .mainContent {
+    width: 100%;
     padding: 30px 22px;
   }
 
-  .header h1 {
-    font-size: 27px;
+  .avatar {
+    width: 120px;
+    height: 120px;
+  }
+
+  .header {
+    margin-bottom: 25px;
+
+    h1 {
+      font-size: 27px;
+    }
+
+    h2 {
+      font-size: 15px;
+    }
+  }
+
+  .mainSection {
+    margin-bottom: 22px;
+  }
+
+  .profileText {
+    font-size: 11.5px;
   }
 
   .experienceHeader {
     flex-direction: column;
-    gap: 4px;
+    gap: 5px;
+
+    h3 {
+      font-size: 12px;
+    }
+  }
+
+  .experienceHeader span {
+    font-size: 10px;
+  }
+
+  .experience p {
+    font-size: 11px;
   }
 
   .footer {
@@ -322,56 +404,72 @@
   }
 }
 
-@media print {
-  @page {
-    size: A4 portrait;
-    margin: 0;
+/* Small Mobile */
+
+@media screen and (max-width: 400px) {
+  .sidebar {
+    padding: 24px 16px;
   }
 
+  .mainContent {
+    padding: 25px 16px;
+  }
+
+  .header h1 {
+    font-size: 24px;
+  }
+
+  .mainSection > h2 {
+    font-size: 14px;
+  }
+
+  .skillList li {
+    font-size: 9px;
+  }
+
+  .footer {
+    font-size: 8px;
+  }
+}
+
+/* PDF / A4 */
+
+@page {
+  size: A4 portrait;
+  margin: 0;
+}
+
+@media print {
   .page {
     padding: 0;
     background: #fff;
   }
 
-  .downloadButton {
-    display: none !important;
-  }
-
   .resume {
+    display: grid;
+    grid-template-columns: 66% 34%;
+    grid-template-areas: "main sidebar";
     width: 210mm;
     min-height: 297mm;
     max-width: none;
     margin: 0;
     box-shadow: none;
+    overflow: hidden;
     print-color-adjust: exact;
     -webkit-print-color-adjust: exact;
   }
-}
-@media print {
+
+  .sidebar {
+    width: auto;
+    padding: 32px 24px;
+  }
+
+  .mainContent {
+    width: auto;
+    padding: 42px 32px 25px;
+  }
+
   .downloadButton {
     display: none !important;
   }
-}
-
-.resume {
-  direction: rtl;
-  display: grid;
-  grid-template-columns: 66% 34%;
-  grid-template-areas: "main sidebar";
-  width: 210mm;
-  min-height: 297mm;
-  max-width: 100%;
-  margin: 0 auto;
-  background: #fff;
-  overflow: hidden;
-}
-
-.sidebar {
-  grid-area: sidebar;
-  direction: rtl;
-}
-
-.mainContent {
-  grid-area: main;
-  direction: rtl;
 }

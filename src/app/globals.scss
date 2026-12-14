@@ -1,6 +1,7 @@
 @import "@fontsource/vazirmatn/400.css";
 @import "@fontsource/vazirmatn/700.css";
 
+
 html,
 body,
 h1,
@@ -19,6 +20,33 @@ h6 {
   font-family: "Vazirmatn", Tahoma, sans-serif;
 }
 
+
+
 .wrapper{
     margin : 0 1rem;
+}
+
+
+
+html,
+body {
+  scrollbar-width: thin !important;
+  scrollbar-color: #999 #f1f1f1 !important;
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+  width: 4px !important;
+  height: 4px !important;
+}
+
+html::-webkit-scrollbar-thumb,
+body::-webkit-scrollbar-thumb {
+  background: #999 !important;
+  border-radius: 10px;
+}
+
+html::-webkit-scrollbar-track,
+body::-webkit-scrollbar-track {
+  background: #f1f1f1 !important;
 }

@@ -3,7 +3,6 @@
 
 import { useRef } from "react";
 import styles from "./english.module.scss";
-// import html2pdf from "html2pdf.js";
 
 const skills = [
   "HTML5",
@@ -54,117 +53,53 @@ const experiences = [
 const TemplateFrontend = () => {
   const resumeRef = useRef<HTMLDivElement | null>(null);
 
-  // const getPdf = async () => {
-  //   const element = resumeRef.current;
+  const getPdf = async () => {
+    const element = resumeRef.current;
 
-  //   if (!element) return;
+    if (!element) return;
 
-  //   try {
-  //     // Wait until fonts are loaded
-  //     await document.fonts.ready;
+    const html2pdf = (await import("html2pdf.js")).default;
 
-  //     // Wait until all images inside the resume are loaded
-  //     const images = Array.from(element.querySelectorAll("img"));
+    await document.fonts.ready;
 
-  //     await Promise.all(
-  //       images.map((img) => {
-  //         if (img.complete) {
-  //           return Promise.resolve();
-  //         }
+    const images = Array.from(element.querySelectorAll("img"));
 
-  //         return new Promise<void>((resolve) => {
-  //           img.onload = () => resolve();
-  //           img.onerror = () => resolve();
-  //         });
-  //       })
-  //     );
+    await Promise.all(
+      images.map((img) => {
+        if (img.complete) return Promise.resolve();
 
-  //     const options = {
-  //       margin: 0,
-  //       filename: "Reza-Nikafarin-Resume-EN.pdf",
+        return new Promise<void>((resolve) => {
+          img.onload = () => resolve();
+          img.onerror = () => resolve();
+        });
+      }),
+    );
 
-  //       image: {
-  //         type: "jpeg" as const,
-  //         quality: 0.98,
-  //       },
+    const options = {
+      margin: 0,
+      filename: "Reza-Nikafarin-Resume-EN.pdf",
+      image: {
+        type: "jpeg" as const,
+        quality: 0.98,
+      },
+      html2canvas: {
+        scale: 2,
+        useCORS: true,
+        backgroundColor: "#ffffff",
+        logging: false,
+      },
+      jsPDF: {
+        unit: "mm" as const,
+        format: "a4" as const,
+        orientation: "portrait" as const,
+      },
+      pagebreak: {
+        mode: ["css", "legacy"] as const,
+      },
+    };
 
-  //       html2canvas: {
-  //         scale: 2,
-  //         useCORS: true,
-  //         backgroundColor: "#ffffff",
-  //         logging: false,
-  //       },
-
-  //       jsPDF: {
-  //         unit: "mm" as const,
-  //         format: "a4" as const,
-  //         orientation: "portrait" as const,
-  //       },
-
-  //       pagebreak: {
-  //         mode: ["css", "legacy"] as const,
-  //       },
-  //     };
-
-  //     await html2pdf().set(options).from(element).save();
-  //   } catch (error) {
-  //     console.error("PDF generation failed:", error);
-  //     alert("Unable to generate PDF. Please try again.");
-  //   }
-  // };
-
-
-const getPdf = async () => {
-  const element = resumeRef.current;
-
-  if (!element) return;
-
-  // بارگذاری کتابخانه فقط در مرورگر
-  const html2pdf = (await import("html2pdf.js")).default;
-
-  await document.fonts.ready;
-
-  const images = Array.from(element.querySelectorAll("img"));
-
-  await Promise.all(
-    images.map((img) => {
-      if (img.complete) return Promise.resolve();
-
-      return new Promise<void>((resolve) => {
-        img.onload = () => resolve();
-        img.onerror = () => resolve();
-      });
-    })
-  );
-
-  const options = {
-    margin: 0,
-    filename: "Reza-Nikafarin-Resume-EN.pdf",
-    image: {
-      type: "jpeg" as const,
-      quality: 0.98,
-    },
-    html2canvas: {
-      scale: 2,
-      useCORS: true,
-      backgroundColor: "#ffffff",
-      logging: false,
-    },
-    jsPDF: {
-      unit: "mm" as const,
-      format: "a4" as const,
-      orientation: "portrait" as const,
-    },
-    pagebreak: {
-      mode: ["css", "legacy"] as const,
-    },
+    await html2pdf().set(options).from(element).save();
   };
-
-  await html2pdf().set(options).from(element).save();
-};
-
-
-
 
   return (
     <main className={styles.page}>
@@ -175,13 +110,14 @@ const getPdf = async () => {
       >
         Download PDF
       </button>
+
       <br />
+
       <div className={styles.resume} ref={resumeRef}>
         {/* Sidebar */}
         <aside className={styles.sidebar}>
           <div className={styles.avatarWrapper}>
             <img
-              // src={`${process.env.NEXT_PUBLIC_BASE_PATH || ""}/images/image.jpg`}
               src="/resume/images/image.jpg"
               alt="Reza Nikafarin"
               className={styles.avatar}
@@ -253,7 +189,9 @@ const getPdf = async () => {
         {/* Main Content */}
         <div className={styles.mainContent}>
           <header className={styles.header}>
-            <span className={styles.headerLabel}>PROFESSIONAL RESUME</span>
+            <span className={styles.headerLabel}>
+              PROFESSIONAL RESUME
+            </span>
 
             <h1>
               REZA
@@ -274,11 +212,13 @@ const getPdf = async () => {
             </div>
 
             <p className={styles.profileText}>
-              Frontend Developer with professional experience in building
-              responsive web applications and user interfaces. Experienced in
-              React, Next.js, JavaScript, and TypeScript, with a background in
-              Vue.js development. Focused on clean code, maintainable
-              architecture, performance, and creating intuitive user
+              Frontend Developer specializing in React.js, Next.js,
+              JavaScript, and TypeScript, with professional experience
+              in building modern, responsive, and user-friendly web
+              applications. Experienced in developing reusable UI
+              components, integrating REST APIs, and working with
+              Vue.js. Focused on clean code, maintainable architecture,
+              frontend performance, and delivering high-quality user
               experiences.
             </p>
           </section>
@@ -292,14 +232,19 @@ const getPdf = async () => {
 
             <div className={styles.experienceList}>
               {experiences.map((item) => (
-                <article className={styles.experience} key={item.company}>
+                <article
+                  className={styles.experience}
+                  key={item.company}
+                >
                   <div className={styles.experienceTop}>
                     <div>
                       <h4>{item.role}</h4>
                       <h5>{item.company}</h5>
                     </div>
 
-                    <span className={styles.period}>{item.period}</span>
+                    <span className={styles.period}>
+                      {item.period}
+                    </span>
                   </div>
 
                   <p>{item.description}</p>
