@@ -1,4 +1,3 @@
-
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.scss";
@@ -15,6 +14,10 @@ const geistMono = Geist({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://rezanikafarin1937.github.io/resume/"),
+
+  verification: {
+    google: "3Wo2OvzFow9ib7zjKqyDDJUDk579tbf4wvMUnEf9-D0",
+  },
 
   title: {
     default: "Reza Nikafarin | Frontend Developer",
